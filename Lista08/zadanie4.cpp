@@ -7,7 +7,7 @@
 
 int main()
 {
-    const std::regex complex_regex(R"(\(-?\d+(?:\.\d+)?[+-]\d+(?:\.\d+)?[Ii]\))");
+    const std::regex complex_regex(R"(\(-?[1-9]\d*(?:\.\d+)?[+-]\d+(?:\.\d+)?[Ii]\))");
 
     std::string input;
     while (true)
