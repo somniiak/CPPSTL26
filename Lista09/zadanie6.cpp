@@ -42,9 +42,7 @@ int main()
 
         for (const auto& path : toRemove)
         {
-            if (!fs::exists(path)) {
-                std::println("Nie istnieje {}", path.string());
-            } else try {
+            try {
                 std::println(stderr, "Usuwanie {}...", path.string());
                 fs::remove_all(path);
             } catch (const std::exception& ex) {
