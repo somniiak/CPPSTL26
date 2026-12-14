@@ -42,12 +42,9 @@ int main()
 
         for (const auto& path : toRemove)
         {
-            if (!fs::is_directory(path)){
-                std::println("Pomijanie {}", path.string());
-                continue;
-            }
-
-            try {
+            if (!fs::exists(path)) {
+                std::println("Nie istnieje {}", path.string());
+            } else try {
                 std::println(stderr, "Usuwanie {}...", path.string());
                 fs::remove_all(path);
             } catch (const std::exception& ex) {
